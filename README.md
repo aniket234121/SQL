@@ -393,6 +393,7 @@ ON s.course_id = c.course_id;
 ```
 
 output
+
 | student_name | course_name |
 | ------------ | ----------- |
 | Ram | Java |
@@ -458,7 +459,47 @@ ON s.course_id = c.course_id;
 | NULL         | DevOps      |
 
 ---
+### FULL JOIN (FULL OUTER JOIN)
+A FULL OUTER JOIN returns all rows from both tables.
 
+It combines the behavior of:
+
+    LEFT JOIN → all rows from the left table
+    RIGHT JOIN → all rows from the right table
+
+If a row has a matching record in the other table, the columns are combined.
+
+If there is no match, the missing side contains NULL.
+
+    SELECT
+    columns
+    FROM table_a a
+    FULL OUTER JOIN table_b b
+    ON a.id = b.id;
+
+#### Note: MySQL does not directly support FULL OUTER JOIN. You normally emulate it using LEFT JOIN + RIGHT JOIN (or UNION of the two).
+
+#### For Mysql
+
+    SELECT
+    e.employee_id,
+    e.name,
+    s.salary
+    FROM employees e
+    LEFT JOIN salaries s
+    ON e.employee_id = s.employee_id
+    
+    UNION
+    
+    SELECT
+    s.employee_id,
+    e.name,
+    s.salary
+    FROM employees e
+    RIGHT JOIN salaries s
+    ON e.employee_id = s.employee_id;
+
+---
 ### LEFT ANTI JOIN
 
 Rows from left table that don’t have matches in right table.
